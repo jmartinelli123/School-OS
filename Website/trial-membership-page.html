@@ -12,22 +12,22 @@
 <style>
 /* =========================================================
    BRAND SETTINGS: change these to update the whole page.
-   [MISSING] The Source of Truth has no brand colors or fonts.
-   These colors are sampled from Media/Yellow logo.png and
-   Media/new logo.png. Confirm or replace them.
+   Black and gold are taken from Media/Yellow logo.png and
+   Media/new logo.png (confirmed by the owner, Dec 2026).
+   Phone numbers: English 623-455-0196, Spanish 602-575-7144.
+   Search for tel:+1623 / tel:+1602 to change them.
    ========================================================= */
 :root{
-  --ink:#0d0d0d;          /* [MISSING] confirm: black from logo */
+  --ink:#0d0d0d;          /* black from logo */
   --ink-soft:#1c1c1c;
-  --gold:#DFA511;         /* [MISSING] confirm: gold from Yellow logo.png */
-  --gold-bright:#FFCC40;  /* [MISSING] confirm: gold from new logo.png */
-  --paper:#faf7f0;        /* [MISSING] confirm: warm off-white */
+  --gold:#DFA511;         /* gold from Yellow logo.png */
+  --gold-bright:#FFCC40;  /* gold from new logo.png */
+  --paper:#faf7f0;        /* warm off-white */
   --text:#222;
   --muted:#5b5b5b;
   --line:#e7e0cf;
-  --gap-bg:#ff2d8a;       /* highlight for [MISSING] gaps (not a brand color) */
-  --font-head:"Oswald","Arial Narrow",Impact,sans-serif;   /* [MISSING] confirm heading font */
-  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; /* [MISSING] confirm body font */
+  --font-head:"Oswald","Arial Narrow",Impact,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --radius:14px;
   --wrap:1120px;
 }
@@ -47,12 +47,17 @@ section{padding:56px 0}
 .eyebrow{display:inline-block;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;color:var(--gold);margin-bottom:.6em}
 .narrow{max-width:720px}
 
-/* ---------- [MISSING] gap tags ---------- */
-.gap{display:inline-block;background:var(--gap-bg);color:#fff;font:700 .72rem/1.2 var(--font-body);letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:6px;vertical-align:middle;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--gap-bg)}
-.gap-banner{background:var(--gap-bg);color:#fff;font-size:.9rem;line-height:1.45;padding:12px 0}
-.gap-banner strong{font-weight:700}
-.gap-banner ul{margin:6px 0 0;padding-left:20px}
-.gap-banner details summary{cursor:pointer;font-weight:700}
+/* ---------- English + Spanish call buttons ---------- */
+.cta-pair{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px}
+.cta-pair .btn{width:100%}
+.btn.alt{background:transparent;color:var(--gold-bright);border:2px solid var(--gold);box-shadow:none}
+.btn.alt:hover{background:rgba(223,165,17,.14);color:var(--gold-bright)}
+.btn.dark-btn{background:var(--ink);color:var(--gold-bright);box-shadow:0 6px 0 #000}
+.btn.dark-btn:hover{background:#222}
+.gold-band .btn.alt{color:var(--ink);border-color:var(--ink)}
+.gold-band .btn.alt:hover{background:rgba(0,0,0,.08)}
+.phone-link{font-weight:700;color:var(--ink);white-space:nowrap}
+.dark .phone-link,footer .phone-link{color:var(--gold-bright)}
 
 /* ---------- header ---------- */
 .site-head{background:var(--ink);color:#fff;position:relative;z-index:5}
@@ -146,13 +151,14 @@ section{padding:56px 0}
 .closing img{border-radius:var(--radius);aspect-ratio:3/4;object-fit:cover;width:100%;max-height:520px}
 
 footer{background:var(--ink);color:#aaa;font-size:.85rem;padding:28px 0}
-footer .gap{margin-left:4px}
+
 
 /* ---------- sticky phone CTA ---------- */
 .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(13,13,13,.96);backdrop-filter:blur(6px);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;transform:translateY(110%);transition:transform .25s}
 .sticky-cta.show{transform:none}
-.sticky-cta .btn{flex:1;min-height:52px;font-size:1.1rem;box-shadow:none;padding:8px 14px}
-.sticky-cta .gap{flex:0 0 auto;font-size:.62rem}
+.sticky-cta .btn{flex:1 1 0;min-width:0;min-height:52px;font-size:1rem;box-shadow:none;padding:8px 10px;white-space:nowrap;letter-spacing:.01em}
+.sticky-cta .btn.alt{font-size:.95rem}
+@media (max-width:360px){.sticky-cta .btn{font-size:.88rem}}
 
 /* =================== LAPTOP =================== */
 @media (min-width:900px){
@@ -193,20 +199,6 @@ footer .gap{margin-left:4px}
 </head>
 <body>
 
-<!-- [MISSING] items: shown to you in this banner. Delete this block once they're filled in. -->
-<div class="gap-banner" role="note">
-  <div class="wrap">
-    <details>
-      <summary>[MISSING] 3 things to fill in before this page goes live (tap to see)</summary>
-      <ul>
-        <li><strong>Trial signup link:</strong> not in the Source of Truth. Every button points to <code>#</code> for now. Search the file for <code>data-missing="signup-link"</code>.</li>
-        <li><strong>Phone number:</strong> not in the Source of Truth. The copy says "Call for Free Trial" but no number is listed anywhere.</li>
-        <li><strong>Brand colors and fonts:</strong> not in the Source of Truth. Black and gold are taken from your logo files for now. Change them in one spot at the top of the file.</li>
-      </ul>
-    </details>
-  </div>
-</div>
-
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Uneed Martial Arts home">
@@ -214,8 +206,8 @@ footer .gap{margin-left:4px}
       <span>Uneed Martial Arts</span>
     </a>
     <div class="head-cta">
-      <span class="gap">Phone [MISSING]</span>
-      <a class="btn small" href="#" data-missing="signup-link">Call for Free Trial</a>
+      <a class="btn small" href="tel:+16234550196">Call for Free Trial</a>
+      <a class="btn small alt" href="tel:+16025757144" lang="es">Clase Gratis, llama</a>
     </div>
   </div>
 </header>
@@ -233,8 +225,10 @@ footer .gap{margin-left:4px}
       <p class="lead"><strong>One free class. One-on-one with a coach. Just you, your kid, and real answers about whether this is the right fit.</strong></p>
       <p>No group of strangers watching. No pressure to sign anything. Just a chance to see what your kid can do.</p>
       <div class="cta" id="hero-cta">
-        <a class="btn" href="#" data-missing="signup-link">Call for Free Trial<small>📞 Clase Gratis, llama</small></a>
-        <span class="gap">Signup link [MISSING]</span>
+        <div class="cta-pair">
+          <a class="btn" href="tel:+16234550196" aria-label="Call 623-455-0196 for a free trial">Call for Free Trial<small>623-455-0196</small></a>
+          <a class="btn alt" href="tel:+16025757144" lang="es" aria-label="Llama al 602-575-7144 para una clase gratis">📞 Clase Gratis, llama<small>602-575-7144</small></a>
+        </div>
       </div>
     </div>
   </div>
@@ -399,8 +393,10 @@ footer .gap{margin-left:4px}
     <p>There's no countdown clock here and no fake "last spot available" line. We're not going to pretend this offer disappears tomorrow, because it doesn't.</p>
     <p>What we will say is this: the only way to know if it's right for your family is to get in the room and try it. Not read about it. Try it.</p>
     <div class="cta">
-      <a class="btn" href="#" data-missing="signup-link" style="background:var(--ink);color:var(--gold-bright);box-shadow:0 6px 0 #000">📞 Call for Free Trial.</a>
-      <span class="gap">Signup link [MISSING]</span>
+      <div class="cta-pair">
+          <a class="btn dark-btn" href="tel:+16234550196" aria-label="Call 623-455-0196 for a free trial">📞 Call for Free Trial.<small>623-455-0196</small></a>
+          <a class="btn alt" href="tel:+16025757144" lang="es" aria-label="Llama al 602-575-7144 para una clase gratis">Clase Gratis, llama<small>602-575-7144</small></a>
+        </div>
     </div>
   </div>
 </section>
@@ -412,7 +408,7 @@ footer .gap{margin-left:4px}
     <details><summary>Is the free class really free, no credit card, no catch?</summary><p>Yes. One free one-on-one class. If it's not a fit, no hard feelings, and nobody's going to chase you down afterward.</p></details>
     <details><summary>My kid already quit one activity. What if this is the same?</summary><p>Kids don't usually quit, parents do, and that's not a knock on you. It's just the truth. Our whole first class is built to show you, right away, whether this one's different. If your kid lights up in that session, you'll know.</p></details>
     <details><summary>Is this going to be too intense for my kid?</summary><p>No. We moved away from the strict, hard-nosed style a long time ago. We teach real self-defense, but we do it in a way that's fun, relaxed, and built around your actual kid, not some intense mold they have to fit into.</p></details>
-    <details><summary>What if my child has anxiety or is on the spectrum?</summary><p>We've got a program built specifically for that, Uneed Unity, with slower pacing and one-on-one attention. Give us a call and we'll talk through what makes sense. <span class="gap">Phone [MISSING]</span></p></details>
+    <details><summary>What if my child has anxiety or is on the spectrum?</summary><p>We've got a program built specifically for that, Uneed Unity, with slower pacing and one-on-one attention. Give us a call and we'll talk through what makes sense. <a class="phone-link" href="tel:+16234550196">623-455-0196</a> · <span lang="es">Español:</span> <a class="phone-link" href="tel:+16025757144">602-575-7144</a></p></details>
     <details><summary>What age do you start kids?</summary><p>As young as 4, in our Knee-High Ninjas class. We've also got programs that run all the way up through teens and adults.</p></details>
     <details><summary>Do I have to sign a contract?</summary><p>No. Everything's month to month. You can walk at any time.</p></details>
   </div>
@@ -424,8 +420,10 @@ footer .gap{margin-left:4px}
     <div>
       <h2 id="close-title" class="callout" style="font-size:clamp(1.5rem,5vw,2.2rem);color:#fff">If you've been waiting for a sign to finally do this, this is it. Come see for yourself, with no strings attached.</h2>
       <div class="cta">
-        <a class="btn" href="#" data-missing="signup-link">📞 Call for Free Trial.<small>Clase Gratis, llama</small></a>
-        <span class="gap">Signup link [MISSING]</span>
+        <div class="cta-pair">
+          <a class="btn" href="tel:+16234550196" aria-label="Call 623-455-0196 for a free trial">📞 Call for Free Trial.<small>623-455-0196</small></a>
+          <a class="btn alt" href="tel:+16025757144" lang="es" aria-label="Llama al 602-575-7144 para una clase gratis">Clase Gratis, llama<small>602-575-7144</small></a>
+        </div>
       </div>
     </div>
     <img src="../Media/web/sifu-joe-with-students-800.jpg" alt="Sifu Joe with two young students" loading="lazy" width="800" height="1067">
@@ -435,13 +433,13 @@ footer .gap{margin-left:4px}
 </main>
 
 <footer>
-  <div class="wrap">Uneed Martial Arts · Glendale, AZ · Phone <span class="gap">[MISSING]</span></div>
+  <div class="wrap">Uneed Martial Arts · Glendale, AZ · <a class="phone-link" href="tel:+16234550196">623-455-0196</a> · <span lang="es">Español:</span> <a class="phone-link" href="tel:+16025757144">602-575-7144</a></div>
 </footer>
 
 <!-- Sticky call bar for phones: shows once the hero button scrolls away -->
 <div class="sticky-cta" id="sticky" aria-hidden="true">
-  <a class="btn" href="#" data-missing="signup-link" tabindex="-1">Call for Free Trial</a>
-  <span class="gap">Link [MISSING]</span>
+  <a class="btn" href="tel:+16234550196" tabindex="-1">Call for Free Trial</a>
+  <a class="btn alt" href="tel:+16025757144" lang="es" tabindex="-1">Clase Gratis, llama</a>
 </div>
 <script>
 (function(){
