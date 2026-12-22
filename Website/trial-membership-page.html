@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="../Media/web/hero-one-on-one-800.jpg">
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")}catch(e){}</script>
 <style>
 /* =========================================================
    BRAND SETTINGS: change these to update the whole page.
@@ -68,7 +69,7 @@ section{padding:56px 0}
 
 /* ---------- buttons ---------- */
 .cta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:8px}
-.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border-radius:999px;background:var(--gold);color:var(--ink);text-decoration:none;font-family:var(--font-head);font-weight:600;font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 6px 0 #9c7206;transition:transform .12s,box-shadow .12s,background .12s;text-align:center}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border-radius:999px;background:var(--gold);color:var(--ink);text-decoration:none;font-family:var(--font-head);font-weight:600;font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 6px 0 #9c7206;transition:transform .25s var(--ease,ease),box-shadow .12s,background .2s;text-align:center}
 .btn:hover{background:var(--gold-bright)}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9c7206}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -81,7 +82,7 @@ section{padding:56px 0}
 .hero-media img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:50% 30%}
 .hero-media::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,var(--ink))}
 .hero h1{color:#fff;margin-top:-.2em;position:relative}
-.hero h1 span{color:var(--gold)}
+.hero h1 .gold{color:var(--gold)}
 .hero .lead{font-size:1.15rem;color:#fff}
 .hero .lead strong{color:var(--gold-bright)}
 .hero p{color:#d6d6d6}
@@ -154,7 +155,7 @@ footer{background:var(--ink);color:#aaa;font-size:.85rem;padding:28px 0}
 
 
 /* ---------- sticky phone CTA ---------- */
-.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(13,13,13,.96);backdrop-filter:blur(6px);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;transform:translateY(110%);transition:transform .25s}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(13,13,13,.96);backdrop-filter:blur(6px);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;transform:translateY(110%);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .sticky-cta.show{transform:none}
 .sticky-cta .btn{flex:1 1 0;min-width:0;min-height:52px;font-size:1rem;box-shadow:none;padding:8px 10px;white-space:nowrap;letter-spacing:.01em}
 .sticky-cta .btn.alt{font-size:.95rem}
@@ -169,9 +170,9 @@ footer{background:var(--ink);color:#aaa;font-size:.85rem;padding:28px 0}
   .hero{padding:0}
   .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;min-height:620px;padding-top:48px;padding-bottom:64px}
   .hero-media{order:2;margin:0}
-  .hero-media img{aspect-ratio:auto;height:560px;border-radius:20px;object-position:50% 35%}
+  .hero-media img{aspect-ratio:auto;height:560px;object-position:50% 35%}
   .hero-media::after{display:none}
-  .hero h1{margin-top:0}
+  .hero h1{margin-top:0;font-size:clamp(2.6rem,3.9vw,3.7rem)}
   .letter-grid{grid-template-columns:340px 1fr;gap:56px;align-items:start}
   .letter figure{position:sticky;top:24px}
   .split{grid-template-columns:1fr 1fr;gap:56px}
@@ -195,9 +196,122 @@ footer{background:var(--ink);color:#aaa;font-size:.85rem;padding:28px 0}
   .sticky-cta{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.sticky-cta{transition:none}}
+
+/* =========================================================
+   MOTION: everything below only runs when html has class
+   "motion" (added by script, skipped for reduced motion).
+   ========================================================= */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+
+/* scroll progress */
+.progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background:linear-gradient(90deg,var(--gold),var(--gold-bright));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+/* header: sticky + shrinks on laptop */
+@media (min-width:900px){
+  .site-head{position:sticky;top:0;transition:background .3s,box-shadow .3s}
+  .site-head .wrap{transition:padding .3s var(--ease)}
+  .site-head.scrolled{background:rgba(13,13,13,.86);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .site-head.scrolled .wrap{padding-top:6px;padding-bottom:6px}
+  .brand img{transition:transform .6s var(--ease)}
+  .brand:hover img{transform:rotate(-180deg)}
+}
+
+/* hero extras */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero-mark{position:absolute;z-index:-1;width:min(120vw,900px);right:-30%;top:-8%;opacity:.07;pointer-events:none}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line > span{display:block}
+.hero-media{overflow:hidden}
+@media (min-width:900px){
+  .hero-mark{right:-12%;top:-20%}
+  .hero-media{overflow:visible}
+  .hero-media .frame{position:absolute;inset:22px -22px -22px 22px;border:2px solid var(--gold);border-radius:22px;z-index:-1}
+  .hero-media .clip{border-radius:20px;overflow:hidden}
+}
+
+/* gold sweep on primary buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:not(.alt)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%)}
+.btn:hover{transform:translateY(-2px)}
+
+/* headings get a gold rule */
+main h2::after{content:"";display:block;width:64px;height:4px;border-radius:4px;background:var(--gold);margin-top:.35em}
+.gold-band h2::after{background:var(--ink)}
+.closing h2::after{display:none}
+
+/* cards lift */
+.card{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.18);border-color:var(--gold)}
+.quote{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.quote:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.split img,.photo-strip img,.letter figure img,.closing img{will-change:transform}
+
+/* FAQ */
+.faq summary::after{content:"+";transition:transform .35s var(--spring)}
+.faq details[open] summary::after{content:"+";transform:translateY(-50%) rotate(135deg)}
+.faq summary{transition:color .2s}
+.faq summary:hover{color:var(--gold)}
+
+/* ticker band (decorative, uses headings from the copy) */
+.ticker{background:var(--gold);color:var(--ink);overflow:hidden;padding:16px 0;border-block:3px solid var(--ink)}
+.ticker-track{display:flex;width:max-content;gap:0}
+.ticker span{font-family:var(--font-head);font-weight:600;text-transform:uppercase;font-size:clamp(1.1rem,3.6vw,1.6rem);letter-spacing:.03em;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:44px}
+.ticker span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink)}
+
+/* closing glow */
+.closing{position:relative;overflow:hidden;isolation:isolate}
+.closing::before{content:"";position:absolute;z-index:-1;width:900px;height:900px;left:-300px;top:-300px;background:radial-gradient(circle,rgba(223,165,17,.28),transparent 60%)}
+
+/* ---------- animations (only with html.motion) ---------- */
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes unveil{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes kenburns{from{transform:scale(1.18)}to{transform:scale(1.02)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sweep{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes frameIn{from{opacity:0;transform:translate(-22px,-22px)}to{opacity:1;transform:none}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(260px,140px) scale(1.15)}}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes openUp{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 6px 0 #9c7206,0 0 0 0 rgba(255,204,64,.55)}70%,100%{box-shadow:0 6px 0 #9c7206,0 0 0 16px rgba(255,204,64,0)}}
+
+.motion .hero h1 .line > span{animation:rise 1s var(--ease) both}
+.motion .hero h1 .line:nth-child(2) > span{animation-delay:.14s}
+.motion .hero .lead{animation:fadeUp .9s var(--ease) .35s both}
+.motion .hero-copy > p:not(.lead){animation:fadeUp .9s var(--ease) .5s both}
+.motion .hero .cta-pair .btn{animation:fadeUp .9s var(--ease) both}
+.motion .hero .cta-pair .btn:first-child{animation-delay:.65s}
+.motion .hero .cta-pair .btn:last-child{animation-delay:.75s}
+.motion .hero-media .clip{animation:unveil 1.3s var(--ease) .1s both}
+.motion .hero-media img{animation:kenburns 2.6s var(--ease) .1s both}
+.motion .hero-media .frame{animation:frameIn 1.2s var(--ease) .9s both}
+.motion .hero-mark{animation:spin 90s linear infinite}
+.motion .btn:not(.alt)::after{animation:sweep 4.5s ease-in-out 2s infinite}
+.motion .hero .cta-pair .btn:first-child{animation:fadeUp .9s var(--ease) .65s both,ring 2.4s ease-out 2.2s infinite}
+.motion .ticker-track{animation:ticker 38s linear infinite}
+.motion .ticker:hover .ticker-track{animation-play-state:paused}
+.motion .closing::before{animation:glow 14s ease-in-out infinite}
+.motion .faq details[open] p{animation:openUp .45s var(--ease) both}
+
+/* scroll reveals */
+.motion .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.motion .rv.rv-img{opacity:0;transform:none;clip-path:inset(12% 6% 12% 6% round var(--radius));transition:opacity .9s var(--ease),clip-path 1.2s var(--ease);transition-delay:var(--d,0s)}
+.motion .rv.in{opacity:1;transform:none;clip-path:inset(0 0 0 0 round var(--radius))}
+.motion main h2::after{width:0;transition:width 1s var(--ease) .25s}
+.motion main h2.in::after{width:64px}
+.motion .checklist li::before{transform:scale(0)}
+.motion .checklist li.in::before{animation:pop .6s var(--spring) calc(var(--d,0s) + .2s) both}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .progress{display:none}
+}
+
 </style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="site-head">
   <div class="wrap">
@@ -216,12 +330,14 @@ footer{background:var(--ink);color:#aaa;font-size:.85rem;padding:28px 0}
 
 <!-- ================= HERO ================= -->
 <section class="hero" aria-labelledby="hero-title">
+  <img class="hero-mark" src="../Media/web/logo-gold-lg.png" alt="" aria-hidden="true" width="1000" height="885">
   <div class="wrap">
     <div class="hero-media">
-      <img src="../Media/web/hero-one-on-one-800.jpg" srcset="../Media/web/hero-one-on-one-800.jpg 800w, ../Media/web/hero-one-on-one.jpg 1024w" sizes="(min-width:900px) 50vw, 100vw" alt="A Uneed coach smiling and working one-on-one with a young student" width="1024" height="895">
+      <span class="frame" aria-hidden="true"></span>
+      <div class="clip"><img src="../Media/web/hero-one-on-one-800.jpg" srcset="../Media/web/hero-one-on-one-800.jpg 800w, ../Media/web/hero-one-on-one.jpg 1024w" sizes="(min-width:900px) 50vw, 100vw" alt="A Uneed coach smiling and working one-on-one with a young student" width="1024" height="895"></div>
     </div>
     <div class="hero-copy">
-      <h1 id="hero-title">Learn Martial Arts <span>Before You Need It.</span></h1>
+      <h1 id="hero-title"><span class="line"><span>Learn Martial Arts</span></span> <span class="line gold"><span>Before You Need It.</span></span></h1>
       <p class="lead"><strong>One free class. One-on-one with a coach. Just you, your kid, and real answers about whether this is the right fit.</strong></p>
       <p>No group of strangers watching. No pressure to sign anything. Just a chance to see what your kid can do.</p>
       <div class="cta" id="hero-cta">
@@ -297,6 +413,8 @@ footer{background:var(--ink);color:#aaa;font-size:.85rem;padding:28px 0}
     </div>
   </div>
 </section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Real-world self-defense, not theater.</span><span>Earned sashes, not participation prizes.</span><span>One coach, one family, from day one.</span><span>A fun-first floor, with a serious core.</span><span>A long game, not a quick fix.</span><span>Real-world self-defense, not theater.</span><span>Earned sashes, not participation prizes.</span><span>One coach, one family, from day one.</span><span>A fun-first floor, with a serious core.</span><span>A long game, not a quick fix.</span></div></div>
 
 <!-- ================= HOW WE GET THERE ================= -->
 <section class="dark" aria-labelledby="how-title">
@@ -442,14 +560,74 @@ footer{background:var(--ink);color:#aaa;font-size:.85rem;padding:28px 0}
   <a class="btn alt" href="tel:+16025757144" lang="es" tabindex="-1">Clase Gratis, llama</a>
 </div>
 <script>
-(function(){
-  var bar=document.getElementById('sticky'),hero=document.getElementById('hero-cta');
-  if(!('IntersectionObserver' in window)){bar.classList.add('show');return;}
-  new IntersectionObserver(function(e){
-    var off=!e[0].isIntersecting && e[0].boundingClientRect.top<0;
-    bar.classList.toggle('show',off);bar.setAttribute('aria-hidden',off?'false':'true');
-  }).observe(hero);
-})();
+{
+  const root=document.documentElement;
+  const motion=root.classList.contains('motion');
+
+  /* sticky call bar on phones: shows once the top buttons scroll away */
+  const bar=document.getElementById('sticky'),heroCta=document.getElementById('hero-cta');
+  if('IntersectionObserver' in window){
+    const barObs=new IntersectionObserver(e=>{
+      const off=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;
+      bar.classList.toggle('show',off);bar.setAttribute('aria-hidden',off?'false':'true');
+    });
+    barObs.observe(heroCta);
+  }else bar.classList.add('show');
+
+  try{
+    if(motion&&'IntersectionObserver' in window){
+      /* scroll reveals, staggered among siblings */
+      const groups=['main section h2','.split > div > p','.letter-grid .narrow > p','.callout','.card','.quote','.checklist li','.price-table tbody tr','.faq details','.cta-pair','main section > .wrap > p','.narrow > p','.photo-strip img'];
+      const imgs=['.split > img','.letter figure img','.closing img','.split img'];
+      const items=new Set();
+      imgs.forEach(q=>document.querySelectorAll(q).forEach(el=>{if(!el.closest('.hero')){el.classList.add('rv','rv-img');items.add(el)}}));
+      groups.forEach(q=>document.querySelectorAll(q).forEach(el=>{if(!el.closest('.hero')&&!items.has(el)){el.classList.add('rv');items.add(el)}}));
+      document.querySelectorAll('.cards,.quotes,.checklist,.price-table tbody,.faq .wrap,.photo-strip').forEach(g=>{
+        [...g.children].filter(c=>c.classList.contains('rv')).forEach((c,i)=>c.style.setProperty('--d',(Math.min(i,6)*0.09)+'s'));
+      });
+      const revealObs=new IntersectionObserver(es=>es.forEach(e=>{
+        if(e.isIntersecting){
+          const sibs=e.target.matches('.quote')?[...e.target.parentNode.children]:[e.target];
+          sibs.forEach(t=>{t.classList.add('in');revealObs.unobserve(t)});
+          if(e.target.matches('.price-table tr'))countUp(e.target)}
+      }),{rootMargin:'0px 0px -8% 0px',threshold:.12});
+      items.forEach(el=>revealObs.observe(el));
+    }
+
+    /* prices count up once, then land on the exact text */
+    function countUp(row){
+      const cell=row.querySelector('.cost');if(!cell||cell.dataset.done)return;
+      const full=cell.textContent,m=full.match(/^\$([\d.]+)(.*)$/);if(!m)return;
+      cell.dataset.done=1;cell.setAttribute('aria-label',full);
+      const end=parseFloat(m[1]),dec=m[1].includes('.')?2:0,t0=performance.now(),dur=1100;
+      const step=t=>{const k=Math.min(1,(t-t0)/dur),v=end*(1-Math.pow(1-k,3));
+        cell.textContent='$'+v.toFixed(dec)+m[2];if(k<1)requestAnimationFrame(step);else cell.textContent=full};
+      requestAnimationFrame(step);
+    }
+
+    /* progress bar, header shrink, gentle photo parallax */
+    const prog=document.getElementById('progress'),head=document.querySelector('.site-head');
+    const para=motion?[...document.querySelectorAll('.split > img,.closing img,.hero-mark')]:[];
+    const wide=matchMedia('(min-width:900px)');
+    let ticking=false;
+    const onScroll=()=>{
+      if(ticking)return;ticking=true;
+      requestAnimationFrame(()=>{
+        const y=scrollY,h=root.scrollHeight-innerHeight;
+        prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+        head.classList.toggle('scrolled',y>40);
+        if(wide.matches)para.forEach(el=>{
+          const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+          const off=(r.top+r.height/2-innerHeight/2)/innerHeight;
+          if(el.classList.contains('hero-mark'))el.style.translate='0 '+(y*0.25)+'px';
+          else if(el.classList.contains('in')||!el.classList.contains('rv'))el.style.translate='0 '+(off*-28).toFixed(1)+'px';
+        });
+        ticking=false;
+      });
+    };
+    addEventListener('scroll',onScroll,{passive:true});onScroll();
+  }catch(err){root.classList.remove('motion')}
+}
 </script>
 </body>
 </html>
