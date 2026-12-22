@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Trial Class | Uneed Martial Arts, Glendale AZ</title>
+<meta name="description" content="One free class. One-on-one with a coach. Real-world self-defense for kids in Glendale, AZ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../Media/web/hero-one-on-one-800.jpg">
+<style>
+/* =========================================================
+   BRAND SETTINGS: change these to update the whole page.
+   [MISSING] The Source of Truth has no brand colors or fonts.
+   These colors are sampled from Media/Yellow logo.png and
+   Media/new logo.png. Confirm or replace them.
+   ========================================================= */
+:root{
+  --ink:#0d0d0d;          /* [MISSING] confirm: black from logo */
+  --ink-soft:#1c1c1c;
+  --gold:#DFA511;         /* [MISSING] confirm: gold from Yellow logo.png */
+  --gold-bright:#FFCC40;  /* [MISSING] confirm: gold from new logo.png */
+  --paper:#faf7f0;        /* [MISSING] confirm: warm off-white */
+  --text:#222;
+  --muted:#5b5b5b;
+  --line:#e7e0cf;
+  --gap-bg:#ff2d8a;       /* highlight for [MISSING] gaps (not a brand color) */
+  --font-head:"Oswald","Arial Narrow",Impact,sans-serif;   /* [MISSING] confirm heading font */
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; /* [MISSING] confirm body font */
+  --radius:14px;
+  --wrap:1120px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-body);font-size:17.5px;line-height:1.6;color:var(--text);background:var(--paper);padding-bottom:84px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--font-head);line-height:1.12;margin:0 0 .6em;color:var(--ink);letter-spacing:.01em}
+h1{font-size:clamp(2.3rem,9vw,4.2rem);text-transform:uppercase}
+h2{font-size:clamp(1.75rem,6.5vw,2.7rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.eyebrow{display:inline-block;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;color:var(--gold);margin-bottom:.6em}
+.narrow{max-width:720px}
+
+/* ---------- [MISSING] gap tags ---------- */
+.gap{display:inline-block;background:var(--gap-bg);color:#fff;font:700 .72rem/1.2 var(--font-body);letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:6px;vertical-align:middle;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--gap-bg)}
+.gap-banner{background:var(--gap-bg);color:#fff;font-size:.9rem;line-height:1.45;padding:12px 0}
+.gap-banner strong{font-weight:700}
+.gap-banner ul{margin:6px 0 0;padding-left:20px}
+.gap-banner details summary{cursor:pointer;font-weight:700}
+
+/* ---------- header ---------- */
+.site-head{background:var(--ink);color:#fff;position:relative;z-index:5}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem}
+.brand img{width:46px;height:auto}
+.head-cta{display:none}
+
+/* ---------- buttons ---------- */
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:8px}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border-radius:999px;background:var(--gold);color:var(--ink);text-decoration:none;font-family:var(--font-head);font-weight:600;font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 6px 0 #9c7206;transition:transform .12s,box-shadow .12s,background .12s;text-align:center}
+.btn:hover{background:var(--gold-bright)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9c7206}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn small{font-family:var(--font-body);text-transform:none;font-weight:600;font-size:.82rem;letter-spacing:0;font-style:italic}
+.btn.small{min-height:44px;padding:8px 18px;font-size:1rem;box-shadow:none}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#f3f3f3;padding:0 0 48px}
+.hero-media{position:relative;margin:0 -20px}
+.hero-media img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:50% 30%}
+.hero-media::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,var(--ink))}
+.hero h1{color:#fff;margin-top:-.2em;position:relative}
+.hero h1 span{color:var(--gold)}
+.hero .lead{font-size:1.15rem;color:#fff}
+.hero .lead strong{color:var(--gold-bright)}
+.hero p{color:#d6d6d6}
+
+/* ---------- letter ---------- */
+.letter{background:#fff}
+.letter-grid{display:grid;gap:28px}
+.letter figure{margin:0}
+.letter figure img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%}
+.letter figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.letter blockquote{margin:0}
+.letter .sig{font-family:var(--font-head);font-size:1.3rem;color:var(--ink)}
+
+/* ---------- photo + text splits ---------- */
+.split{display:grid;gap:28px;align-items:center}
+.split img{border-radius:var(--radius);width:100%;object-fit:cover;aspect-ratio:4/3}
+.dark{background:var(--ink);color:#e9e9e9}
+.dark h2,.dark h3{color:#fff}
+.dark .eyebrow{color:var(--gold-bright)}
+.gold-band{background:var(--gold);color:var(--ink)}
+.gold-band h2{color:var(--ink)}
+.gold-band .eyebrow{color:var(--ink)}
+.callout{font-family:var(--font-head);font-size:1.35rem;line-height:1.3;color:var(--gold-bright);border-left:4px solid var(--gold);padding-left:14px}
+
+/* ---------- pillars ---------- */
+.cards{display:grid;gap:16px;margin-top:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{display:flex;gap:10px;align-items:flex-start}
+.card h3::before{content:"";flex:0 0 12px;height:12px;margin-top:.4em;border-radius:50%;background:var(--gold)}
+.card p{margin:0}
+.dark .card{background:var(--ink-soft);border-color:#333}
+
+/* ---------- included ---------- */
+.checklist{list-style:none;padding:0;margin:0 0 1em}
+.checklist li{position:relative;padding:12px 0 12px 40px;border-bottom:1px solid rgba(0,0,0,.12)}
+.checklist li::before{content:"";position:absolute;left:4px;top:15px;width:22px;height:22px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23FFCC40' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* ---------- testimonials ---------- */
+.quotes{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+.quote{scroll-snap-align:start;background:#fff;border-radius:var(--radius);padding:24px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;margin:0}
+.quote p{font-size:1.05rem}
+.quote p::before{content:"\201C";display:block;font-family:Georgia,serif;font-size:3rem;line-height:.6;color:var(--gold);margin-bottom:.15em}
+.quote cite{font-style:normal;font-weight:700;color:var(--ink)}
+.swipe-hint{font-size:.85rem;color:var(--muted);margin:0}
+.photo-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.photo-strip img{border-radius:var(--radius);aspect-ratio:1/1;object-fit:cover;width:100%}
+
+/* ---------- pricing ---------- */
+.free-badge{display:inline-block;background:var(--ink);color:var(--gold-bright);font-family:var(--font-head);text-transform:uppercase;letter-spacing:.05em;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.price-table{width:100%;border-collapse:separate;border-spacing:0;margin:20px 0}
+.price-table thead{display:none}
+.price-table tr{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px}
+.price-table td{display:block;padding:0}
+.price-table td.cost{font-family:var(--font-head);font-size:1.6rem;color:var(--ink);margin-top:6px}
+
+/* ---------- FAQ ---------- */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:700;position:relative;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font:600 1.6rem/1 var(--font-head);color:var(--gold)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 20px 18px;margin:0}
+
+/* ---------- closing ---------- */
+.closing{text-align:left}
+.closing .wrap{display:grid;gap:28px;align-items:center}
+.closing img{border-radius:var(--radius);aspect-ratio:3/4;object-fit:cover;width:100%;max-height:520px}
+
+footer{background:var(--ink);color:#aaa;font-size:.85rem;padding:28px 0}
+footer .gap{margin-left:4px}
+
+/* ---------- sticky phone CTA ---------- */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(13,13,13,.96);backdrop-filter:blur(6px);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;transform:translateY(110%);transition:transform .25s}
+.sticky-cta.show{transform:none}
+.sticky-cta .btn{flex:1;min-height:52px;font-size:1.1rem;box-shadow:none;padding:8px 14px}
+.sticky-cta .gap{flex:0 0 auto;font-size:.62rem}
+
+/* =================== LAPTOP =================== */
+@media (min-width:900px){
+  body{font-size:18px;padding-bottom:0}
+  section{padding:88px 0}
+  .wrap{padding:0 32px}
+  .head-cta{display:flex;align-items:center;gap:10px}
+  .hero{padding:0}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;min-height:620px;padding-top:48px;padding-bottom:64px}
+  .hero-media{order:2;margin:0}
+  .hero-media img{aspect-ratio:auto;height:560px;border-radius:20px;object-position:50% 35%}
+  .hero-media::after{display:none}
+  .hero h1{margin-top:0}
+  .letter-grid{grid-template-columns:340px 1fr;gap:56px;align-items:start}
+  .letter figure{position:sticky;top:24px}
+  .split{grid-template-columns:1fr 1fr;gap:56px}
+  .split.flip > :first-child{order:2}
+  .cards{grid-template-columns:repeat(2,1fr);gap:20px}
+  .cards.three{grid-template-columns:repeat(3,1fr)}
+  .cards .card.wide{grid-column:span 2}
+  .quotes{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible;margin:0;padding:4px 0}
+  .swipe-hint{display:none}
+  .photo-strip{grid-template-columns:1fr 1fr;max-width:720px}
+  .price-table thead{display:table-header-group}
+  .price-table tr{display:table-row;padding:0;border:0;background:none}
+  .price-table th,.price-table td{display:table-cell;padding:18px 22px;border-bottom:1px solid var(--line);background:#fff;text-align:left}
+  .price-table th{background:var(--ink);color:var(--gold-bright);font-family:var(--font-head);text-transform:uppercase;letter-spacing:.05em;font-weight:500}
+  .price-table th:first-child{border-top-left-radius:var(--radius)}
+  .price-table th:last-child{border-top-right-radius:var(--radius)}
+  .price-table tr:last-child td:first-child{border-bottom-left-radius:var(--radius)}
+  .price-table tr:last-child td:last-child{border-bottom-right-radius:var(--radius)}
+  .price-table td.cost{margin:0;white-space:nowrap;font-size:1.35rem}
+  .closing .wrap{grid-template-columns:1.2fr .8fr;gap:64px}
+  .sticky-cta{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.sticky-cta{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- [MISSING] items: shown to you in this banner. Delete this block once they're filled in. -->
+<div class="gap-banner" role="note">
+  <div class="wrap">
+    <details>
+      <summary>[MISSING] 3 things to fill in before this page goes live (tap to see)</summary>
+      <ul>
+        <li><strong>Trial signup link:</strong> not in the Source of Truth. Every button points to <code>#</code> for now. Search the file for <code>data-missing="signup-link"</code>.</li>
+        <li><strong>Phone number:</strong> not in the Source of Truth. The copy says "Call for Free Trial" but no number is listed anywhere.</li>
+        <li><strong>Brand colors and fonts:</strong> not in the Source of Truth. Black and gold are taken from your logo files for now. Change them in one spot at the top of the file.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Uneed Martial Arts home">
+      <img src="../Media/web/logo-gold.png" alt="Uneed Martial Arts logo" width="46" height="41">
+      <span>Uneed Martial Arts</span>
+    </a>
+    <div class="head-cta">
+      <span class="gap">Phone [MISSING]</span>
+      <a class="btn small" href="#" data-missing="signup-link">Call for Free Trial</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-media">
+      <img src="../Media/web/hero-one-on-one-800.jpg" srcset="../Media/web/hero-one-on-one-800.jpg 800w, ../Media/web/hero-one-on-one.jpg 1024w" sizes="(min-width:900px) 50vw, 100vw" alt="A Uneed coach smiling and working one-on-one with a young student" width="1024" height="895">
+    </div>
+    <div class="hero-copy">
+      <h1 id="hero-title">Learn Martial Arts <span>Before You Need It.</span></h1>
+      <p class="lead"><strong>One free class. One-on-one with a coach. Just you, your kid, and real answers about whether this is the right fit.</strong></p>
+      <p>No group of strangers watching. No pressure to sign anything. Just a chance to see what your kid can do.</p>
+      <div class="cta" id="hero-cta">
+        <a class="btn" href="#" data-missing="signup-link">Call for Free Trial<small>📞 Clase Gratis, llama</small></a>
+        <span class="gap">Signup link [MISSING]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOTE FROM SIFU JOE ================= -->
+<section class="letter" aria-labelledby="note-title">
+  <div class="wrap letter-grid">
+    <figure>
+      <img src="../Media/web/sifu-joe-with-students-800.jpg" srcset="../Media/web/sifu-joe-with-students-800.jpg 800w, ../Media/web/sifu-joe-with-students.jpg 1200w" sizes="(min-width:900px) 340px, 100vw" alt="Sifu Joe teaching two young students" loading="lazy" width="800" height="1067">
+      <figcaption>Sifu Joe on the floor with students.</figcaption>
+    </figure>
+    <div class="narrow">
+      <h2 id="note-title">A Note From Sifu Joe</h2>
+      <p>I started training when I was 4 years old. Not because I picked it. My mom picked it for me.</p>
+      <p>She had a hard childhood. The kind where nobody stepped in. So when she had kids of her own, she made us a deal. We train in martial arts until we turn 18, or until we earn our black belt. Whichever comes first. She didn't want us to ever feel like we had no say in what happened to us.</p>
+      <p>That rule changed my whole life. By the time I was 12, I was helping teach class. At 15, I met the man who'd become my lifelong mentor, Master Mike Selman. And in 2014, when I was 20 years old, I got a call that he'd had a stroke. Nobody knew how much time he had.</p>
+      <p>I went to see him in the hospital. He looked at me and said, "I don't know how much time I have. Are we going to do this or what?"</p>
+      <p>I said, "I guess we're going to do this."</p>
+      <p>Three weeks later we found a building. We had five grand in the bank and no business plan. We opened anyway.</p>
+      <p>I opened this school about five minutes from where I grew up, on purpose. I know this neighborhood. I know what these kids are up against, because I was one of them. I'm not running a dojo out of a textbook. I'm running it out of what I actually lived.</p>
+      <p>That's where this free trial class comes from. Before you hand your kid over to anybody, you should get to see, with your own eyes, how we actually treat them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section aria-labelledby="hear-title">
+  <div class="wrap split">
+    <img src="../Media/web/young-student-gold-hoodie-800.jpg" srcset="../Media/web/young-student-gold-hoodie-800.jpg 800w, ../Media/web/young-student-gold-hoodie.jpg 1017w" sizes="(min-width:900px) 50vw, 100vw" alt="A young Uneed student smiling in a gold Uneed hoodie" loading="lazy" width="800" height="1585" style="aspect-ratio:4/5;object-position:50% 20%">
+    <div>
+      <h2 id="hear-title">Here's What We Hear From Parents All the Time</h2>
+      <p>Your kid tried something before. Soccer. Another martial arts school. Maybe both. It didn't stick.</p>
+      <p>Or maybe nothing's "wrong," exactly. But you've noticed things. He gets quiet when another kid gets rough with him. She hangs back at the edge of every group. He's glued to a screen because nothing else holds his attention the same way.</p>
+      <p>And somewhere underneath all of it, there's the worry you don't say out loud much. What happens if something actually happens? Is my kid the type who freezes, or the type who knows what to do?</p>
+      <p>Here's the pattern we see over and over. Parents wait. They wait for their kid to "grow into" confidence on their own. They wait for the right program to just show up. Meanwhile the thing that would actually help, real practice, real repetition, real people in their corner, keeps getting pushed to next month.</p>
+      <p>Kids don't usually quit on their parents. It's almost always the other way around. Life gets busy, and the thing that would've made the biggest difference is the thing that quietly stops happening.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TURNING POINT ================= -->
+<section class="dark" aria-labelledby="turn-title">
+  <div class="wrap split flip">
+    <img src="../Media/web/one-on-one-drill-800.jpg" srcset="../Media/web/one-on-one-drill-800.jpg 800w, ../Media/web/one-on-one-drill.jpg 1600w" sizes="(min-width:900px) 50vw, 100vw" alt="A coach running a one-on-one drill with a student in front of the Uneed logo wall" loading="lazy" width="800" height="600">
+    <div>
+      <h2 id="turn-title">The Turning Point</h2>
+      <p class="callout">Here's what changes everything: you don't have to guess whether this is right for your kid. You get to watch it happen.</p>
+      <p>Our first class is always free, and it's never a group class. A single coach runs the whole session just for your family. No room full of strangers. No audience. Just your kid, you if you want to be in there, and a coach who's paying attention to nobody else.</p>
+      <p>We built it this way on purpose. A shy kid walking into a packed room of experienced students is going to clam up no matter how good the coach is. A kid who gets one-on-one attention from minute one gets to actually show you who they are.</p>
+      <p>By the end of that one class, you're not guessing anymore. You've seen it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT'S POSSIBLE ================= -->
+<section aria-labelledby="possible-title">
+  <div class="wrap split">
+    <img src="../Media/web/student-leading-class-800.jpg" srcset="../Media/web/student-leading-class-800.jpg 800w, ../Media/web/student-leading-class.jpg 1600w" sizes="(min-width:900px) 50vw, 100vw" alt="A Uneed student leading the class from the front of the room" loading="lazy" width="800" height="600">
+    <div>
+      <h2 id="possible-title">What's Actually Possible Once This Clicks</h2>
+      <p>Picture your kid six months from now. Not a different kid. The same one, except steadier.</p>
+      <p>The one who used to hang at the edge of the group is the one leading warm-ups. The one who got quiet when things got rough has a plan in his head now, not just a knot in his stomach. The screen's still there, but it's not the only thing holding his attention anymore.</p>
+      <p>We've watched this happen more times than we can count. One of our students used to be the quiet, reserved kid at the back of class. We started putting him in front, giving him small chances to lead. A year later, he's a junior instructor, teaching the exact kind of kid he used to be.</p>
+      <p>That's not a fluke. That's what happens when a kid gets real, consistent practice standing in front of people, solving problems with their body and their head at the same time, in a place where somebody's actually watching out for them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW WE GET THERE ================= -->
+<section class="dark" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">How We Get There</h2>
+    <div class="cards">
+      <div class="card"><h3>Real-world self-defense, not theater.</h3><p>We teach street-effective self-defense. Not forms for a trophy case. Your kid learns what actually works if someone bigger or meaner is in their space.</p></div>
+      <div class="card"><h3>Earned sashes, not participation prizes.</h3><p>Our students earn sashes (we don't do "belts"), and they earn them. Nobody gets handed a new sash to keep the tuition coming. When your kid moves up, it means something, and they know it.</p></div>
+      <div class="card"><h3>One coach, one family, from day one.</h3><p>That one-on-one trial isn't a gimmick. It's how we run things. We pay attention to each kid, not just the room.</p></div>
+      <div class="card"><h3>A fun-first floor, with a serious core.</h3><p>We're not trying to build "warriors." We're building kids who can laugh, mess up, get back up, and still take the serious stuff, like safety and respect, seriously.</p></div>
+      <div class="card wide"><h3>A long game, not a quick fix.</h3><p>Thirteen years in, we've had kids grow up here, become junior instructors, and bring their own cousins through the door. We're not chasing a one-time sale. We're building the Uneed family.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT'S INCLUDED ================= -->
+<section class="gold-band" aria-labelledby="incl-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="incl-title">What's Included in Your Free Trial Class</h2>
+      <ul class="checklist">
+        <li>One full one-on-one class, led by one of our coaches, just for your family</li>
+        <li>A real look at how we teach, no sales pitch disguised as a class</li>
+        <li>A straightforward conversation afterward about whether this is a fit, with zero pressure either way</li>
+        <li>A chance for your kid to try it themselves before anybody asks you to commit to anything</li>
+      </ul>
+      <p><strong>That's it. No hidden add-ons, no fine print. Just the class.</strong></p>
+    </div>
+    <img src="../Media/web/uneed-family-800.jpg" srcset="../Media/web/uneed-family-800.jpg 800w, ../Media/web/uneed-family.jpg 1600w" sizes="(min-width:900px) 50vw, 100vw" alt="Uneed students and coaches together in front of the logo wall" loading="lazy" width="800" height="600">
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section aria-labelledby="say-title">
+  <div class="wrap">
+    <h2 id="say-title">What Families Are Saying</h2>
+    <p class="swipe-hint">Swipe to read more →</p>
+    <div class="quotes">
+      <blockquote class="quote"><p>I've been training here for 5 years now, and I can honestly say it's been one of the best experiences of my life... I've also grown so much in confidence and discipline.</p><cite>Isabela Rubio</cite></blockquote>
+      <blockquote class="quote"><p>First class was free and that's all it took for my daughter to feel welcome, accepted, not judged. She was inspired with the positive encouragement by all of the instructors.</p><cite>B.N.</cite></blockquote>
+      <blockquote class="quote"><p>My son is typically quiet and reserved, but when he comes here he comes out of his shell and interacts with the teachers and other kids.</p><cite>Daniel Sahhar</cite></blockquote>
+      <blockquote class="quote"><p>I love that we chose Uneed Martial Arts for our children. Sifu Joe is an outstanding teacher... I recommend you take the FREE FIRST CLASS, you won't regret it!</p><cite>Isabel V</cite></blockquote>
+      <blockquote class="quote"><p>One of the things I appreciate most is their anti-abduction program. As a parent, that brings an extra layer of peace of mind.</p><cite>Brianne</cite></blockquote>
+      <blockquote class="quote"><p>We tried [another program] for twice the amount, and she did not enjoy it as much as UNEED.</p><cite>Durina Farrall</cite></blockquote>
+    </div>
+    <div class="photo-strip">
+      <img src="../Media/web/two-students-smiling-800.jpg" alt="Two Uneed students smiling with their arms around each other" loading="lazy" width="800" height="600">
+      <img src="../Media/web/student-with-trophy-800.jpg" alt="A Uneed student smiling and holding a trophy" loading="lazy" width="800" height="1067" style="object-position:50% 25%">
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY UNEED ================= -->
+<section class="dark" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title">Why Families Pick Uneed Over Everywhere Else They Tried</h2>
+    <div class="split" style="margin-top:24px">
+      <img src="../Media/web/anti-abduction-car-drill-800.jpg" srcset="../Media/web/anti-abduction-car-drill-800.jpg 800w, ../Media/web/anti-abduction-car-drill.jpg 1600w" sizes="(min-width:900px) 50vw, 100vw" alt="Students practicing at the hands-on anti-abduction workshop with a real car" loading="lazy" width="800" height="533">
+      <div class="card"><h3>We're the only ones who actually run the anti-abduction workshop.</h3><p>Hands-on, every year, real cars included. Other schools bring us in to teach it to their own students.</p></div>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>We built this place on experience, not a franchise manual.</h3><p>Sifu Joe grew up five minutes from here and knows exactly what this community needs, because he needed it too.</p></div>
+      <div class="card"><h3>We're low-pressure by design, not by accident.</h3><p>Nobody's going to corner you into a decision while your kid is standing right there.</p></div>
+      <div class="card"><h3>We're a teaching school, not a belt factory.</h3><p>Our job is to grow more instructors, not just collect more sashes. That's why our top students end up teaching the next kid who walks in nervous.</p></div>
+      <div class="card"><h3>We adapt to your kid, not the other way around.</h3><p>Shy kid, wild kid, kid who's been bullied, kid who's bored of everything else. We've got a way in for all of them, including a program built specifically for neurodivergent kids.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE OFFER ================= -->
+<section aria-labelledby="offer-title">
+  <div class="wrap narrow">
+    <h2 id="offer-title">The Offer</h2>
+    <p><strong>Your first class is free.</strong> One-on-one, no obligation, no catch.</p>
+    <p>If you and your kid decide to move forward after that, here's exactly what it looks like:</p>
+    <table class="price-table">
+      <thead><tr><th scope="col">What</th><th scope="col">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>First month (includes registration, uniform, and your first month of training)</td><td class="cost">$199.99, one time</td></tr>
+        <tr><td>Monthly membership after that, no contract</td><td class="cost">$150/month</td></tr>
+        <tr><td>Sibling discount (2 kids)</td><td class="cost">$275/month</td></tr>
+        <tr><td>Sibling discount (3 kids)</td><td class="cost">$400/month</td></tr>
+      </tbody>
+    </table>
+    <p>Month to month. No contract, no cancellation runaround, no fine print designed to trap you.</p>
+    <p>For less than what most families spend on a few nights out, your kid gets structured practice, a coach in their corner, and a community that's been doing this for thirteen years.</p>
+  </div>
+</section>
+
+<!-- ================= SIGN UP ================= -->
+<section class="gold-band" aria-labelledby="signup-title">
+  <div class="wrap narrow">
+    <h2 id="signup-title">Interested? Sign Up.</h2>
+    <p>There's no countdown clock here and no fake "last spot available" line. We're not going to pretend this offer disappears tomorrow, because it doesn't.</p>
+    <p>What we will say is this: the only way to know if it's right for your family is to get in the room and try it. Not read about it. Try it.</p>
+    <div class="cta">
+      <a class="btn" href="#" data-missing="signup-link" style="background:var(--ink);color:var(--gold-bright);box-shadow:0 6px 0 #000">📞 Call for Free Trial.</a>
+      <span class="gap">Signup link [MISSING]</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <h2 id="faq-title">A Few Questions Parents Usually Ask</h2>
+    <details><summary>Is the free class really free, no credit card, no catch?</summary><p>Yes. One free one-on-one class. If it's not a fit, no hard feelings, and nobody's going to chase you down afterward.</p></details>
+    <details><summary>My kid already quit one activity. What if this is the same?</summary><p>Kids don't usually quit, parents do, and that's not a knock on you. It's just the truth. Our whole first class is built to show you, right away, whether this one's different. If your kid lights up in that session, you'll know.</p></details>
+    <details><summary>Is this going to be too intense for my kid?</summary><p>No. We moved away from the strict, hard-nosed style a long time ago. We teach real self-defense, but we do it in a way that's fun, relaxed, and built around your actual kid, not some intense mold they have to fit into.</p></details>
+    <details><summary>What if my child has anxiety or is on the spectrum?</summary><p>We've got a program built specifically for that, Uneed Unity, with slower pacing and one-on-one attention. Give us a call and we'll talk through what makes sense. <span class="gap">Phone [MISSING]</span></p></details>
+    <details><summary>What age do you start kids?</summary><p>As young as 4, in our Knee-High Ninjas class. We've also got programs that run all the way up through teens and adults.</p></details>
+    <details><summary>Do I have to sign a contract?</summary><p>No. Everything's month to month. You can walk at any time.</p></details>
+  </div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section class="closing dark" aria-labelledby="close-title">
+  <div class="wrap">
+    <div>
+      <h2 id="close-title" class="callout" style="font-size:clamp(1.5rem,5vw,2.2rem);color:#fff">If you've been waiting for a sign to finally do this, this is it. Come see for yourself, with no strings attached.</h2>
+      <div class="cta">
+        <a class="btn" href="#" data-missing="signup-link">📞 Call for Free Trial.<small>Clase Gratis, llama</small></a>
+        <span class="gap">Signup link [MISSING]</span>
+      </div>
+    </div>
+    <img src="../Media/web/sifu-joe-with-students-800.jpg" alt="Sifu Joe with two young students" loading="lazy" width="800" height="1067">
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Uneed Martial Arts · Glendale, AZ · Phone <span class="gap">[MISSING]</span></div>
+</footer>
+
+<!-- Sticky call bar for phones: shows once the hero button scrolls away -->
+<div class="sticky-cta" id="sticky" aria-hidden="true">
+  <a class="btn" href="#" data-missing="signup-link" tabindex="-1">Call for Free Trial</a>
+  <span class="gap">Link [MISSING]</span>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('sticky'),hero=document.getElementById('hero-cta');
+  if(!('IntersectionObserver' in window)){bar.classList.add('show');return;}
+  new IntersectionObserver(function(e){
+    var off=!e[0].isIntersecting && e[0].boundingClientRect.top<0;
+    bar.classList.toggle('show',off);bar.setAttribute('aria-hidden',off?'false':'true');
+  }).observe(hero);
+})();
+</script>
+</body>
+</html>
